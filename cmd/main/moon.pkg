@@ -1,5 +1,6 @@
-// import {
-//   "wubohahaha/moon-validators" @lib,
-// }
+import {
+  "wubohahaha/moon-validators" @lib,
+  "moonbitlang/core/env",
+}
 
 pkgtype(kind: "executable")
