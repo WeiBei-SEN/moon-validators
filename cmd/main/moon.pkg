@@ -1,0 +1,5 @@
+// import {
+//   "wubohahaha/moon-validators" @lib,
+// }
+
+pkgtype(kind: "executable")
