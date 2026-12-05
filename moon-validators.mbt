@@ -6,6 +6,7 @@
 /// and a short human-readable detail. `hint` carries extra, non-authoritative
 /// information when the validator can offer it (for example the birth date
 /// extracted from an ID card, or a carrier segment hint for a mobile number).
+
 ///|
 #derive(Debug, Eq)
 pub enum Reason {
@@ -46,7 +47,7 @@ pub struct Validation {
 ///|
 /// Build a successful validation result, with an optional hint.
 pub fn validation_ok(hint~ : String = "") -> Validation {
-  Validation::{ valid: true, reason: Reason::Valid, detail: "", hint }
+  Validation::{ valid: true, reason: Reason::Valid, detail: "", hint, }
 }
 
 ///|
@@ -56,7 +57,7 @@ pub fn validation_err(
   detail : String,
   hint~ : String = "",
 ) -> Validation {
-  Validation::{ valid: false, reason, detail, hint }
+  Validation::{ valid: false, reason, detail, hint, }
 }
 
 ///|

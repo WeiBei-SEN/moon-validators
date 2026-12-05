@@ -8,6 +8,7 @@
 /// letters, digits, `.` and `-`, with no label starting or ending in `-`.
 /// This is a practical subset, not a full RFC 5322 parser (quoted local
 /// parts and IP-literal domains are rejected).
+
 ///|
 pub fn validate_email(input : String) -> Validation {
   let chars = chars_of(input)
@@ -23,15 +24,15 @@ pub fn validate_email(input : String) -> Validation {
       at_pos = i
     }
     if chars[i] == ' ' {
-      return validation_err(Reason::BadCharacter, "email must not contain spaces")
+      return validation_err(
+        Reason::BadCharacter,
+        "email must not contain spaces",
+      )
     }
     i += 1
   }
   if at_count != 1 {
-    return validation_err(
-      Reason::BadFormat,
-      "email must contain exactly one @",
-    )
+    return validation_err(Reason::BadFormat, "email must contain exactly one @")
   }
   if at_pos == 0 {
     return validation_err(Reason::BadFormat, "local part must not be empty")
@@ -57,7 +58,7 @@ pub fn is_email(input : String) -> Bool {
 ///|
 /// Local part: letters, digits, `._%+-`; no leading/trailing dot,
 /// no consecutive dots.
-fn valid_local_part(chars : Array[Char], start : Int, end : Int) -> Bool {
+fn valid_local_part(chars : Array[Char], start : Int32, end : Int32) -> Bool {
   if chars[start] == '.' || chars[end - 1] == '.' {
     return false
   }
@@ -84,7 +85,7 @@ fn valid_local_part(chars : Array[Char], start : Int, end : Int) -> Bool {
 ///|
 /// Domain: at least one dot, labels of letters/digits/hyphens not
 /// starting or ending with a hyphen, TLD at least 2 letters.
-fn valid_domain(chars : Array[Char], start : Int, end : Int) -> Bool {
+fn valid_domain(chars : Array[Char], start : Int32, end : Int32) -> Bool {
   if chars[start] == '.' || chars[start] == '-' {
     return false
   }

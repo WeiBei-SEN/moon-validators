@@ -1,5 +1,6 @@
 ///|
 /// Blackbox tests for email validation.
+
 ///|
 test "email simple address is valid" {
   assert_true(@moon-validators.is_email("hello@example.com"))

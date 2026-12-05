@@ -19,8 +19,8 @@ repository = ""
 
 license = "Apache-2.0"
 
-keywords = [ ]
+keywords = [ "validation", "idcard", "mobile", "luhn", "isbn", "uuid" ]
 
 preferred_target = "wasm"
 
-description = ""
+description = "Pure MoonBit validation toolkit for Chinese ID cards, mobile numbers, bank cards (Luhn), emails, ISBNs and UUIDs."

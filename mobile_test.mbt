@@ -1,5 +1,6 @@
 ///|
 /// Blackbox tests for Chinese mobile number validation.
+
 ///|
 test "mobile 138 number is valid with Mobile hint" {
   let result = @moon-validators.validate_mobile("13800138000")

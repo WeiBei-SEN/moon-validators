@@ -9,6 +9,7 @@
 /// Types: idcard, mobile, bankcard, email, isbn, uuid.
 /// Exit code is 0 when the checked value is valid, 1 when it is invalid
 /// or the usage is wrong.
+
 ///|
 fn print_usage() -> Unit {
   println("moon-validators 0.1.0 — pure MoonBit validation toolkit")
@@ -27,7 +28,7 @@ fn print_usage() -> Unit {
 }
 
 ///|
-fn check_one(kind : String, value : String) -> Int {
+fn check_one(kind : String, value : String) -> Int32 {
   let result = match kind {
     "idcard" | "id" => @lib.validate_idcard(value)
     "mobile" | "phone" => @lib.validate_mobile(value)
@@ -42,7 +43,11 @@ fn check_one(kind : String, value : String) -> Int {
     }
   }
   println(kind + " " + value + ": " + result.describe())
-  if result.is_valid() { 0 } else { 1 }
+  if result.is_valid() {
+    0
+  } else {
+    1
+  }
 }
 
 ///|

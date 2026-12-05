@@ -2,6 +2,7 @@
 /// Shared helpers for the validators. All helpers are pure: they take
 /// characters in and return plain values, with no I/O, so the library
 /// works identically on wasm, js and native targets.
+
 ///|
 fn chars_of(input : String) -> Array[Char] {
   input.to_array()
@@ -9,7 +10,7 @@ fn chars_of(input : String) -> Array[Char] {
 
 ///|
 /// Numeric value of an ASCII digit character, or -1 when it is not a digit.
-fn digit_value(c : Char) -> Int {
+fn digit_value(c : Char) -> Int32 {
   if c.is_ascii_digit() {
     c.to_int() - '0'.to_int()
   } else {
@@ -19,7 +20,7 @@ fn digit_value(c : Char) -> Int {
 
 ///|
 /// True when every character in `chars[start..end]` is an ASCII digit.
-fn all_digits(chars : Array[Char], start : Int, end : Int) -> Bool {
+fn all_digits(chars : Array[Char], start : Int32, end : Int32) -> Bool {
   let mut i = start
   while i < end {
     if !chars[i].is_ascii_digit() {
@@ -33,7 +34,7 @@ fn all_digits(chars : Array[Char], start : Int, end : Int) -> Bool {
 ///|
 /// Parse the decimal number formed by `chars[start..start+len]`.
 /// Callers must check the range is all digits first.
-fn digits_to_int(chars : Array[Char], start : Int, len : Int) -> Int {
+fn digits_to_int(chars : Array[Char], start : Int32, len : Int32) -> Int32 {
   let mut value = 0
   let mut i = 0
   while i < len {
@@ -45,13 +46,13 @@ fn digits_to_int(chars : Array[Char], start : Int, len : Int) -> Int {
 
 ///|
 /// True for a Gregorian leap year.
-fn is_leap_year(year : Int) -> Bool {
+fn is_leap_year(year : Int32) -> Bool {
   (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
 }
 
 ///|
 /// Days in a month for the given year (February depends on leap years).
-fn days_in_month(year : Int, month : Int) -> Int {
+fn days_in_month(year : Int32, month : Int32) -> Int32 {
   match month {
     1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
     4 | 6 | 9 | 11 => 30
@@ -63,7 +64,7 @@ fn days_in_month(year : Int, month : Int) -> Int {
 ///|
 /// True when year/month/day form a real calendar date.
 /// Year must be in 1900..=2099, which covers every ID card in use.
-fn valid_date(year : Int, month : Int, day : Int) -> Bool {
+fn valid_date(year : Int32, month : Int32, day : Int32) -> Bool {
   year >= 1900 &&
   year <= 2099 &&
   month >= 1 &&
@@ -74,8 +75,12 @@ fn valid_date(year : Int, month : Int, day : Int) -> Bool {
 
 ///|
 /// Format a date as `YYYY-MM-DD`, zero-padded.
-fn format_date(year : Int, month : Int, day : Int) -> String {
-  let month_str = if month < 10 { "0" + month.to_string() } else { month.to_string() }
+fn format_date(year : Int32, month : Int32, day : Int32) -> String {
+  let month_str = if month < 10 {
+    "0" + month.to_string()
+  } else {
+    month.to_string()
+  }
   let day_str = if day < 10 { "0" + day.to_string() } else { day.to_string() }
   year.to_string() + "-" + month_str + "-" + day_str
 }

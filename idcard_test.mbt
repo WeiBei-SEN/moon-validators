@@ -1,6 +1,7 @@
 ///|
 /// Blackbox tests for Chinese ID card validation.
 /// Run `moon test` to execute them.
+
 ///|
 test "idcard valid 18-digit example" {
   let result = @moon-validators.validate_idcard("11010519491231002X")

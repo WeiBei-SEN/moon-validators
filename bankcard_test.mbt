@@ -1,5 +1,6 @@
 ///|
 /// Blackbox tests for bank card (Luhn) validation.
+
 ///|
 test "bankcard Visa test number is valid" {
   let result = @moon-validators.validate_bankcard("4111111111111111")

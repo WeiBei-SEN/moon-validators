@@ -8,6 +8,7 @@
 /// - ISBN-13: all 13 digits; the alternating 1/3 weighted sum must be
 ///   a multiple of 10.
 /// The `hint` is `ISBN-10` or `ISBN-13`.
+
 ///|
 pub fn validate_isbn(input : String) -> Validation {
   let cleaned = strip_chars(input, ['-', ' '])
@@ -60,7 +61,10 @@ fn validate_isbn10(chars : Array[Char]) -> Validation {
     total += digit_value(last)
   }
   if total % 11 != 0 {
-    return validation_err(Reason::BadChecksum, "isbn-10 checksum does not match")
+    return validation_err(
+      Reason::BadChecksum,
+      "isbn-10 checksum does not match",
+    )
   }
   validation_ok(hint="ISBN-10")
 }
@@ -68,10 +72,7 @@ fn validate_isbn10(chars : Array[Char]) -> Validation {
 ///|
 fn validate_isbn13(chars : Array[Char]) -> Validation {
   if !all_digits(chars, 0, 13) {
-    return validation_err(
-      Reason::BadCharacter,
-      "an isbn-13 must be all digits",
-    )
+    return validation_err(Reason::BadCharacter, "an isbn-13 must be all digits")
   }
   let mut total = 0
   let mut i = 0
@@ -81,7 +82,10 @@ fn validate_isbn13(chars : Array[Char]) -> Validation {
     i += 1
   }
   if total % 10 != 0 {
-    return validation_err(Reason::BadChecksum, "isbn-13 checksum does not match")
+    return validation_err(
+      Reason::BadChecksum,
+      "isbn-13 checksum does not match",
+    )
   }
   validation_ok(hint="ISBN-13")
 }

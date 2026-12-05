@@ -1,5 +1,6 @@
 ///|
 /// Blackbox tests for ISBN-10 and ISBN-13 validation.
+
 ///|
 test "isbn-13 with hyphens is valid" {
   let result = @moon-validators.validate_isbn("978-7-111-55776-0")

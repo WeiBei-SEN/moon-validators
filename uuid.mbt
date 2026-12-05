@@ -6,6 +6,7 @@
 /// version digit (the first character of the third group) and the variant
 /// nibble when they are present, e.g. `version 4, variant 8-b`.
 /// Uppercase and lowercase hex are both accepted.
+
 ///|
 pub fn validate_uuid(input : String) -> Validation {
   let chars = chars_of(input)
@@ -18,7 +19,7 @@ pub fn validate_uuid(input : String) -> Validation {
       "uuid must be 36 characters, got " + chars.length().to_string(),
     )
   }
-  let hyphen_positions : Array[Int] = [8, 13, 18, 23]
+  let hyphen_positions : Array[Int32] = [8, 13, 18, 23]
   let mut i = 0
   while i < 36 {
     let mut is_hyphen_pos = false
@@ -46,12 +47,17 @@ pub fn validate_uuid(input : String) -> Validation {
   }
   let version = chars[14]
   let variant = chars[19]
-  let hint = if variant == '8' || variant == '9' || variant == 'a' || variant == 'b' || variant == 'A' || variant == 'B' {
+  let hint = if variant == '8' ||
+    variant == '9' ||
+    variant == 'a' ||
+    variant == 'b' ||
+    variant == 'A' ||
+    variant == 'B' {
     "version " + String::from_array([version]) + ", RFC 4122 variant"
   } else {
     "version " + String::from_array([version])
   }
-  validation_ok(hint=hint)
+  validation_ok(hint~)
 }
 
 ///|

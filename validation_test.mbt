@@ -1,5 +1,6 @@
 ///|
 /// Blackbox tests for the shared Validation result type.
+
 ///|
 test "validation describe valid with hint" {
   let result = @moon-validators.validate_mobile("13800138000")

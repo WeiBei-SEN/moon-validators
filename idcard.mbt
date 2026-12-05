@@ -14,10 +14,15 @@
 /// any 6 digits with a non-zero first digit are accepted, so a made-up
 /// area code is not rejected here. The `hint` of a valid result is the
 /// birth date as `YYYY-MM-DD`.
+
 ///|
 fn idcard_check_char(first17 : Array[Char]) -> Char {
-  let weights : Array[Int] = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]
-  let check_chars : Array[Char] = ['1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2']
+  let weights : Array[Int32] = [
+    7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2,
+  ]
+  let check_chars : Array[Char] = [
+    '1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2',
+  ]
   let mut total = 0
   let mut i = 0
   while i < 17 {
@@ -72,7 +77,8 @@ pub fn validate_idcard(input : String) -> Validation {
       "birth date is not a real calendar date",
     )
   }
-  if idcard_check_char(chars) != last && !(last == 'x' && idcard_check_char(chars) == 'X') {
+  if idcard_check_char(chars) != last &&
+    !(last == 'x' && idcard_check_char(chars) == 'X') {
     return validation_err(Reason::BadChecksum, "checksum does not match")
   }
   validation_ok(hint=format_date(year, month, day))
@@ -85,7 +91,10 @@ fn validate_idcard_15(chars : Array[Char]) -> Validation {
     return validation_err(Reason::BadPrefix, "area code must not start with 0")
   }
   if !all_digits(chars, 0, 15) {
-    return validation_err(Reason::BadCharacter, "15-digit id must be all digits")
+    return validation_err(
+      Reason::BadCharacter,
+      "15-digit id must be all digits",
+    )
   }
   let year = 1900 + digits_to_int(chars, 6, 2)
   let month = digits_to_int(chars, 8, 2)

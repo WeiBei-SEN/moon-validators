@@ -8,6 +8,7 @@
 /// (`4` Visa, `5` Mastercard, `62` UnionPay); anything else gets no hint.
 /// A passing Luhn check proves the number is well-formed, not that the
 /// card exists or belongs to anyone.
+
 ///|
 pub fn validate_bankcard(input : String) -> Validation {
   let chars = chars_of(input)
@@ -17,8 +18,7 @@ pub fn validate_bankcard(input : String) -> Validation {
   if chars.length() < 13 || chars.length() > 19 {
     return validation_err(
       Reason::WrongLength,
-      "bank card number must be 13-19 digits, got " +
-      chars.length().to_string(),
+      "bank card number must be 13-19 digits, got " + chars.length().to_string(),
     )
   }
   if !all_digits(chars, 0, chars.length()) {
