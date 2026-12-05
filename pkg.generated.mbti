@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "wubohahaha/moon-validators"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn idcard_to_18(String) -> String?
+
+pub fn is_bankcard(String) -> Bool
+
+pub fn is_email(String) -> Bool
+
+pub fn is_idcard(String) -> Bool
+
+pub fn is_isbn(String) -> Bool
+
+pub fn is_mobile(String) -> Bool
+
+pub fn is_uuid(String) -> Bool
+
+pub fn validate_bankcard(String) -> Validation
+
+pub fn validate_email(String) -> Validation
+
+pub fn validate_idcard(String) -> Validation
+
+pub fn validate_isbn(String) -> Validation
+
+pub fn validate_mobile(String) -> Validation
+
+pub fn validate_uuid(String) -> Validation
+
+pub fn validation_err(Reason, String, hint? : String) -> Validation
+
+pub fn validation_ok(hint? : String) -> Validation
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum Reason {
+  Valid
+  Empty
+  WrongLength
+  BadCharacter
+  BadChecksum
+  BadDate
+  BadFormat
+  BadPrefix
+}
+pub fn Reason::name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct Validation {
+  valid : Bool
+  reason : Reason
+  detail : String
+  hint : String
+}
+pub fn Validation::describe(Self) -> String
+pub fn Validation::is_valid(Self) -> Bool
+
+// Type aliases
+
+// Traits
