@@ -117,6 +117,15 @@ moon info   # 更新生成的 .mbti 接口文件
 
 测试文件按验证器分开：`idcard_test.mbt`、`mobile_test.mbt`、`bankcard_test.mbt`、`email_test.mbt`、`isbn_test.mbt`、`uuid_test.mbt`、`validation_test.mbt`。
 
+## 已知边界
+
+- 手机号只接受恰好 11 位纯数字，不处理 `+86` 前缀或空格、连字符。
+- 银行卡只接受 13–19 位纯数字，不去掉空格或连字符；Luhn 通过只说明格式正确。
+- 身份证只校验区划码首位不为 0，不对照省市代码表；`hint` 是出生日期。
+- UUID 只校验 `8-4-4-4-12` 连字符形式与十六进制字符，版本和 variant 只做提示，不做校验。
+- 邮箱是 RFC 5322 子集：不接受引号本地部分和 IP 字面量域名；错误原因不定位到具体字符位置。
+- 返回结构是 `Validation { valid, reason, detail, hint }`，没有 `message` 字段。
+
 ## 许可证
 
 Apache-2.0，见 `LICENSE`。
